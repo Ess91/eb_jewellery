@@ -15,6 +15,7 @@ import ParallaxBanner from "../components/ParallaxBanner/ParallaxBanner";
 import Testimonials from "../components/Testimonials/Testimonials";
 import InstagramSection from "../components/InstagramSection/InstagramSection";
 import Booking from "../components/Booking/Booking";
+import FeaturedPieces from "../components/FeaturedPieces/FeaturedPieces";
 
 
 
@@ -52,10 +53,11 @@ export default function Home() {
 
   return (
     <div className="ebJewelleryContainer">
-      <Header onToggleMenu={() => setMenuOpen((v) => !v)} />
+      <Header menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((v) => !v)} />
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <Ticker />
       <Hero heroSectionRef={heroSection} heroVideoRef={heroVideo} />
+      <FeaturedPieces />
       <About aboutVideoRef={aboutVideo} />
       <HowItWorks />
       <Catalogue />

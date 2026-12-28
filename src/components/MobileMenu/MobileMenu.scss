@@ -1,27 +1,36 @@
 .ebJewelleryContainer {
   .mobileMenu {
-    position: fixed;
-    inset: 0;
-    background: var(--black);
-    z-index: 99;
     display: none;
+    position: fixed;
+    top: 75px; // sits right under the header
+    left: 0;
+    right: 0;
+    z-index: 99;
+    max-height: calc(100vh - 75px);
+    overflow-y: auto;
     flex-direction: column;
-    padding: 100px 32px 40px;
-    gap: 26px;
-
-    &.open {
-      display: flex;
-    }
+    padding: 8px 20px 24px;
+    background: #0d0d0e;
 
     a {
-      font-size: 18px;
-      text-transform: uppercase;
+      padding: 12px 0;
       color: var(--white);
-    }
+      font-family: "Archivo", var(--body);
+      font-size: 22px;
+      font-stretch: 125%;
+      font-weight: 700;
+      text-decoration: none;
 
-    .btn {
-      margin-top: 20px;
-      width: fit-content;
+      &:focus-visible {
+        outline: 3px solid #7fb5a6;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  @media (max-width: 860px) {
+    .mobileMenu.open {
+      display: flex;
     }
   }
 }

@@ -18,62 +18,62 @@
   }
 
   .btn {
-    font-family: var(--mono);
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 16px 30px;
-    border: 1px solid var(--black);
-    background: var(--black);
-    color: var(--white);
-    cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    transition:
-      background 0.25s ease,
-      color 0.25s ease,
-      transform 0.2s ease;
+    box-sizing: border-box;
+    min-height: 54px;
+    padding: 0 28px;
+    border: 0;
+    background: #0d0d0e;
+    color: var(--white);
+    font-family: "Archivo", var(--body);
+    font-size: 16px;
+    font-weight: 700;
     white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
 
     &:hover {
-      background: var(--white);
-      color: var(--black);
+      background: #aeb4ba;
+      color: #0d0d0e;
     }
 
     &:focus-visible {
-      outline: 2px solid var(--black);
+      outline: 2px solid currentColor;
       outline-offset: 3px;
     }
+
     &.ghost {
+      border: 1px solid #0d0d0e;
       background: transparent;
-      color: var(--black);
+      color: #0d0d0e;
 
       &:hover {
-        background: var(--black);
+        background: #0d0d0e;
         color: var(--white);
       }
     }
 
     &.onBlack {
-      border-color: var(--white);
       background: var(--white);
-      color: var(--black);
+      color: #0d0d0e;
 
       &:hover {
-        background: transparent;
-        color: var(--white);
+        background: #aeb4ba;
       }
     }
+
     &.ghostOnBlack {
-      border-color: var(--line-on-black);
-      background: transparent;
+      background: #2a2b2e;
       color: var(--white);
 
       &:hover {
-        border-color: var(--white);
-        background: var(--white);
-        color: var(--black);
+        background: #aeb4ba;
+        color: #0d0d0e;
       }
     }
   }

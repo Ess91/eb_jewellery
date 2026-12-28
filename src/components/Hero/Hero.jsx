@@ -1,51 +1,27 @@
-import "./Hero.scss";
-import { imgRolexSubmarinerWatch, videoZenithWatch } from "../../data/content";
+import "./Hero.scss"; // keep your own import line if your file name is different
 
-export default function Hero({ heroSectionRef, heroVideoRef }) {
+export default function Hero({ heroSectionRef }) {
   return (
-    <section className="hero" ref={heroSectionRef}>
-      <div
-        className="heroMedia"
-        style={{ "--hero-fallback-img": `url(${imgRolexSubmarinerWatch})` }}
-      >
-        <video
-          ref={heroVideoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={imgRolexSubmarinerWatch}
-        >
-          <source src={videoZenithWatch} type="video/webm" />
-        </video>
-      </div>
-      <div className="heroScrim" />
-      <div className="wrap heroInner">
-        <span className="eyebrow">
-          No shopfront. No walk-ins. Appointment only
-        </span>
-        <h1>
-          The pieces you want,
-          <br />
-          without the shop window
-        </h1>
+    <section className="hero" id="top" ref={heroSectionRef}>
+      <img
+        className="heroImg"
+        src="../src/assets/images/hero-datejust.jpg"
+        alt="Steel watch with a green diamond-set dial"
+      />
+      <div className="heroInner">
+        <h1>Heavy chains and watches at trade prices</h1>
         <p className="lede">
-          We source pre-owned luxury watches, gold and diamonds at trade prices,
-          then show them to you in person, by appointment. No crowds, no retail
-          markup, nothing on display.
+          We source pre-owned luxury watches, chains and diamonds, then show
+          them to you in person. By appointment only.
         </p>
         <div className="heroActions">
           <a href="#booking" className="btn onBlack">
-            Book a private slot
+            Book an appointment
           </a>
           <a href="#catalogue" className="btn ghostOnBlack">
-            Request the catalogue
+            See the catalogue
           </a>
         </div>
-      </div>
-      <div className="heroTag">
-        <span className="dot" />
-        Not a transaction. An experience.
       </div>
     </section>
   );

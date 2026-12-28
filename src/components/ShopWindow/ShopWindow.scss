@@ -1,0 +1,73 @@
+.ebJewelleryContainer {
+  .shopWindow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    background: #d5d9dd;
+    color: #0d0d0e;
+    font-family: "Archivo", var(--body);
+  }
+
+  .shopWindowPhoto {
+    position: relative;
+    min-height: 520px;
+    background: #000;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .shopWindowText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: clamp(56px, 7vw, 104px) clamp(20px, 5vw, 80px);
+
+    h2 {
+      font-family: "Archivo", var(--body);
+      font-size: clamp(26px, 3vw, 42px);
+      font-stretch: 125%;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      text-transform: none;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 520px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    a {
+      padding: 12px 0;
+      color: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+
+      &:focus-visible {
+        outline: 3px solid #0d0d0e;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  @media (max-width: 760px) {
+    .shopWindow {
+      grid-template-columns: 1fr;
+    }
+
+    .shopWindowPhoto {
+      min-height: 320px;
+    }
+  }
+}

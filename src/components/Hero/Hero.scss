@@ -1,167 +1,94 @@
 .ebJewelleryContainer {
   .hero {
-    background: var(--black);
-    color: var(--white);
-    padding: 150px 0 110px;
-    min-height: 92vh;
-    display: flex;
-    align-items: center;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 795px;
+    padding: 75px 0 0; // clears the fixed header
     overflow: hidden;
-    border-bottom: 1px solid var(--line-on-black);
-
-    .eyebrow {
-      color: var(--ash);
-
-      &::before {
-        background: var(--ash);
-      }
-    }
-  }
-
-  .heroMedia {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(1) contrast(1.05) brightness(0.65);
-      opacity: 0.6;
-      will-change: transform;
-    }
-  }
-
-  .heroScrim {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(11, 11, 12, 0.3) 0%,
-        rgba(11, 11, 12, 0.35) 55%,
-        rgba(11, 11, 12, 0.88) 100%
-      ),
-      linear-gradient(
-        100deg,
-        rgba(11, 11, 12, 0.94) 0%,
-        rgba(11, 11, 12, 0.8) 28%,
-        rgba(11, 11, 12, 0.4) 60%,
-        rgba(11, 11, 12, 0.6) 100%
-      );
-  }
-
-  .hero {
-    .wrap {
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 0 32px;
-
-      @media (max-width: 640px) {
-        padding: 0 20px;
-      }
-    }
+    background: #0d0d0e;
+    color: var(--white);
 
     h1 {
-      font-size: clamp(44px, 7vw, 92px);
-      line-height: 0.96;
-      letter-spacing: -0.01rem;
-      text-transform: uppercase;
-      margin: 22px 0 26px;
-      font-family: var(--display);
-      font-weight: 400;
-
-      em {
-        font-style: normal;
-        color: var(--ash);
-      }
+      font-family: "Archivo", var(--body);
+      font-size: clamp(36px, 4.6vw, 66px);
+      font-stretch: 125%;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.03;
+      text-wrap: balance;
     }
 
-    p.lede {
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--ash);
-      max-width: 480px;
-      margin-bottom: 34px;
+    .lede {
+      max-width: 430px;
+      color: #e2e4e6;
+      font-family: "Archivo", var(--body);
+      font-size: 18px;
+      line-height: 1.55;
     }
+  }
+
+  .heroImg {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 75px);
+    object-fit: cover;
+    object-position: right center;
   }
 
   .heroInner {
     position: relative;
-    z-index: 1;
-    max-width: 640px;
-    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    box-sizing: border-box;
+    max-width: 680px;
+    padding: 72px 0 72px clamp(20px, 4vw, 56px);
   }
 
   .heroActions {
     display: flex;
-    gap: 14px;
     flex-wrap: wrap;
+    gap: 12px;
   }
 
-  .heroTag {
-    position: absolute;
-    z-index: 2;
-    right: 32px;
-    bottom: 26px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ash);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50px;
-      background: var(--red);
-      box-shadow: 0 0 0 3px rgba(196, 69, 59, 0.25);
-      flex: none;
+  // smaller laptops and landscape tablets: keep the watch clear of the text
+  @media (max-width: 1240px) {
+    .heroImg {
+      left: 42%;
+      width: 58%;
+      object-position: 85% center;
     }
   }
-}
 
-@media (max-width: 640px) {
-  .ebJewelleryContainer {
+  // phones and portrait tablets: photo on top, text underneath
+  @media (max-width: 1023px) {
     .hero {
-      padding: 130px 0 90px;
-      min-height: auto;
+      justify-content: flex-start;
+      min-height: 0;
     }
 
-    .heroTag {
-      left: 20px;
-      right: 20px;
-      bottom: 18px;
+    .heroImg {
+      position: static;
+      width: 100%;
+      height: clamp(360px, 55vw, 520px);
+      object-position: 88% center;
     }
-  }
-}
 
-@media (max-width: 900px) {
-  .ebJewelleryContainer {
-    .heroScrim {
-      background:
-        linear-gradient(
-          180deg,
-          rgba(11, 11, 12, 0.4) 0%,
-          rgba(11, 11, 12, 0.5) 50%,
-          rgba(11, 11, 12, 0.92) 100%
-        ),
-        rgba(11, 11, 12, 0.55);
+    .heroInner {
+      max-width: none;
+      padding: 28px 20px 48px;
     }
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .ebJewelleryContainer {
-    .heroMedia {
-      background: var(--off-black) var(--hero-fallback-img, none) center/cover;
-      video {
-        display: none;
+    .heroActions {
+      align-self: stretch;
+
+      .btn {
+        flex: 1 1 auto;
       }
     }
   }

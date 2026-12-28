@@ -5,106 +5,77 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background: rgba(11, 11, 12, 0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line-on-black);
+    background: #0d0d0e;
+    color: var(--white);
   }
+
   .nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 32px;
-    color: var(--white);
+    gap: 20px;
+    height: 75px;
+    padding: 0 clamp(20px, 4vw, 56px);
+    font-family: "Archivo", var(--body);
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #7fb5a6;
+      outline-offset: 3px;
+    }
+
+    .navBook,
+    .menuButton {
+      min-height: 46px;
+      padding: 0 22px;
+    }
+
+    .menuButton {
+      display: none;
+    }
   }
 
-  .burger {
-    display: none;
-    width: 26px;
-    height: 18px;
-    position: relative;
-    cursor: pointer;
-    border: none;
-    background: none;
-  }
-  .burger span {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--white);
-    transition: all 0.25s ease;
-  }
-  .burger span:nth-child(1) {
-    top: 0;
-  }
-  .burger span:nth-child(2) {
-    top: 8px;
-  }
-  .burger span:nth-child(3) {
-    top: 16px;
+  .logo {
+    color: var(--white);
+    font-size: 19px;
+    font-stretch: 125%;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .navLinks {
     display: flex;
     gap: 34px;
-    align-items: center;
 
     a {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ash);
-      transition: color 0.2s ease;
+      padding: 10px 0;
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
 
       &:hover {
-        color: var(--white);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 8px;
       }
     }
   }
 
-  .logo {
-    font-family: var(--display);
-    font-size: 19px;
-    letter-spacing: 0.02em;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--white);
+  // stops the fixed header covering a section when you jump to it
+  section {
+    scroll-margin-top: 75px;
   }
 
-  .navCta {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    a {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--white);
-      transition: color 0.2s ease;
-    }
-  }
-}
-
-@media (max-width: 640px) {
-  .ebJewelleryContainer {
-    .nav {
-      padding: 16px 20px;
-    }
-  }
-}
-
-@media (max-width: 860px) {
-  .ebJewelleryContainer {
-    .navLinks {
+  @media (max-width: 860px) {
+    .navLinks,
+    .nav .navBook {
       display: none;
     }
 
-    .burger {
-      display: block;
+    .nav .menuButton {
+      display: inline-flex;
     }
   }
 }
