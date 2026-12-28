@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Footer.scss";
 
 export default function Footer() {
@@ -12,10 +13,10 @@ export default function Footer() {
         </div>
 
         <nav className="footerLinks" aria-label="Footer">
-          <a href="#catalogue">Catalogue</a>
-          <a href="#wholesale">Wholesale</a>
-          <a href="#about">About</a>
-          <a href="#clients">Clients</a>
+          <Link to="/catalogue">Catalogue</Link>
+          <Link to="/wholesale">Wholesale</Link>
+          <Link to="/about">About</Link>
+          <Link to="/clients">Clients</Link>
           {/* swap these three for your real addresses before launch */}
           <a href="https://www.instagram.com/">Instagram</a>
           <a href="https://www.tiktok.com/">TikTok</a>

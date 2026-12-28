@@ -1,11 +1,13 @@
-import "./Hero.scss"; // keep your own import line if your file name is different
+import { Link } from "react-router-dom";
+import "./Hero.scss";
+import heroWatch from "../../assets/images/hero-datejust.jpg";
 
-export default function Hero({ heroSectionRef }) {
+export default function Hero() {
   return (
-    <section className="hero" id="top" ref={heroSectionRef}>
+    <section className="hero">
       <img
         className="heroImg"
-        src="../src/assets/images/hero-datejust.jpg"
+        src={heroWatch}
         alt="Steel watch with a green diamond-set dial"
       />
       <div className="heroInner">
@@ -15,12 +17,12 @@ export default function Hero({ heroSectionRef }) {
           them to you in person. By appointment only.
         </p>
         <div className="heroActions">
-          <a href="#booking" className="btn onBlack">
+          <Link to="/book" className="btn onBlack">
             Book an appointment
-          </a>
-          <a href="#catalogue" className="btn ghostOnBlack">
+          </Link>
+          <Link to="/catalogue" className="btn ghostOnBlack">
             See the catalogue
-          </a>
+          </Link>
         </div>
       </div>
     </section>

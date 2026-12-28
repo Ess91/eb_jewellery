@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./FeaturedPieces.scss";
 import cubanChain from "../../assets/images/diamond-cuban-chain.jpg";
 import submarinerSet from "../../assets/images/submariner-set.jpg";
@@ -30,12 +31,16 @@ export default function FeaturedPieces() {
     <section className="featured">
       <div className="featuredHead">
         <h2>In the catalogue this week</h2>
-        <a href="#catalogue">See all pieces</a>
+        <Link to="/catalogue">See all pieces</Link>
       </div>
 
       <div className="featuredGrid">
         {PIECES.map((piece) => (
-          <a className="featuredCard" href="#booking" key={piece.sku}>
+          <Link
+            className="featuredCard"
+            to={`/book?piece=${piece.sku}`}
+            key={piece.sku}
+          >
             <span className="featuredPhoto">
               <img
                 className={piece.colourOnHover ? "colourOnHover" : undefined}
@@ -48,7 +53,7 @@ export default function FeaturedPieces() {
               <span className="featuredName">{piece.name}</span>
               <span className="featuredAsk">Ask about {piece.sku}</span>
             </span>
-          </a>
+          </Link>
         ))}
       </div>
     </section>

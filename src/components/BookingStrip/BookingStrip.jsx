@@ -1,15 +1,20 @@
+import { Link } from "react-router-dom";
 import "./BookingStrip.scss";
 
-export default function BookingStrip() {
+export default function BookingStrip({
+  title = "Got a piece in mind?",
+  text = "Send us the details and we'll find out what's available.",
+  button = "Book an appointment",
+}) {
   return (
     <section className="bookingStrip">
       <div>
-        <h2>Got a piece in mind?</h2>
-        <p>Send us the details and we&apos;ll find out what&apos;s available.</p>
+        <h2>{title}</h2>
+        <p>{text}</p>
       </div>
-      <a href="#booking" className="btn">
-        Book an appointment
-      </a>
+      <Link to="/book" className="btn">
+        {button}
+      </Link>
     </section>
   );
 }

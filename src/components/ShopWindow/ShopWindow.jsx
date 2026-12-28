@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./ShopWindow.scss";
 import silverChains from "../../assets/images/silver-cuban-chains.jpg";
 
@@ -17,7 +18,7 @@ export default function ShopWindow() {
           Retail prices carry rent, staff and display costs. We have none of
           those, so you pay closer to trade price for the same piece.
         </p>
-        <a href="#wholesale">How our prices work</a>
+        <Link to="/wholesale">How our prices work</Link>
       </div>
     </section>
   );

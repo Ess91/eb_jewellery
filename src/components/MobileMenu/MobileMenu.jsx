@@ -1,4 +1,5 @@
-import "./MobileMenu.scss"; // keep your own import line if your file name is different
+import { NavLink } from "react-router-dom";
+import "./MobileMenu.scss";
 
 export default function MobileMenu({ open, onClose }) {
   return (
@@ -7,21 +8,21 @@ export default function MobileMenu({ open, onClose }) {
       className={`mobileMenu${open ? " open" : ""}`}
       aria-label="Phone menu"
     >
-      <a href="#catalogue" onClick={onClose}>
+      <NavLink to="/catalogue" onClick={onClose}>
         Catalogue
-      </a>
-      <a href="#wholesale" onClick={onClose}>
+      </NavLink>
+      <NavLink to="/wholesale" onClick={onClose}>
         Wholesale
-      </a>
-      <a href="#about" onClick={onClose}>
+      </NavLink>
+      <NavLink to="/about" onClick={onClose}>
         About
-      </a>
-      <a href="#clients" onClick={onClose}>
+      </NavLink>
+      <NavLink to="/clients" onClick={onClose}>
         Clients
-      </a>
-      <a href="#booking" onClick={onClose}>
+      </NavLink>
+      <NavLink to="/book" onClick={onClose}>
         Book an appointment
-      </a>
+      </NavLink>
     </nav>
   );
 }

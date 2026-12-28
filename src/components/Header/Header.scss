@@ -55,17 +55,14 @@
       font-weight: 500;
       text-decoration: none;
 
+      // the page you are on, and hover
+      &.active,
       &:hover {
         text-decoration: underline;
         text-decoration-thickness: 2px;
         text-underline-offset: 8px;
       }
     }
-  }
-
-  // stops the fixed header covering a section when you jump to it
-  section {
-    scroll-margin-top: 75px;
   }
 
   @media (max-width: 860px) {

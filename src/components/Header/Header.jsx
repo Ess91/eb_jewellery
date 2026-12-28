@@ -1,23 +1,24 @@
+import { Link, NavLink } from "react-router-dom";
 import "./Header.scss";
 
 export default function Header({ menuOpen, onToggleMenu }) {
   return (
     <header className="header">
       <nav className="nav" aria-label="Main">
-        <a className="logo" href="#top">
+        <Link className="logo" to="/">
           EB Jewellery
-        </a>
+        </Link>
 
         <div className="navLinks">
-          <a href="#catalogue">Catalogue</a>
-          <a href="#wholesale">Wholesale</a>
-          <a href="#about">About</a>
-          <a href="#clients">Clients</a>
+          <NavLink to="/catalogue">Catalogue</NavLink>
+          <NavLink to="/wholesale">Wholesale</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/clients">Clients</NavLink>
         </div>
 
-        <a href="#booking" className="btn onBlack navBook">
+        <Link to="/book" className="btn onBlack navBook">
           Book an appointment
-        </a>
+        </Link>
 
         <button
           type="button"

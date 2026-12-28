@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./ClientQuote.scss";
 import royalOak from "../../assets/images/royal-oak-offshore.jpg";
 
@@ -22,7 +23,7 @@ export default function ClientQuote() {
           </p>
           <cite>James, London</cite>
         </blockquote>
-        <a href="#clients">More from our clients</a>
+        <Link to="/clients">More from our clients</Link>
       </div>
     </section>
   );

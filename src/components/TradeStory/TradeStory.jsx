@@ -1,13 +1,24 @@
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import "./TradeStory.scss";
 import zenithVideo from "../../assets/videos/zenith-watch.mp4";
 import zenithPoster from "../../assets/images/zenith-watch-poster.jpg";
 
-export default function TradeStory({ aboutVideoRef }) {
+export default function TradeStory() {
+  const videoRef = useRef(null);
+
+  // stay on the still picture for visitors who have motion turned off
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoRef.current?.pause();
+    }
+  }, []);
+
   return (
-    <section className="tradeStory" id="about">
+    <section className="tradeStory">
       <div className="tradeStoryVideo">
         <video
-          ref={aboutVideoRef}
+          ref={videoRef}
           src={zenithVideo}
           poster={zenithPoster}
           autoPlay
@@ -27,6 +38,7 @@ export default function TradeStory({ aboutVideoRef }) {
           Every piece is inspected, cleaned and independently valued before it
           reaches you, and you see the paperwork before you decide.
         </p>
+        <Link to="/about">About us</Link>
       </div>
     </section>
   );
