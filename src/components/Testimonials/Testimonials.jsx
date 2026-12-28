@@ -9,36 +9,33 @@ export default function Testimonials() {
       </div>
 
       <div className="testimonialsText">
-        <h1>Collectors, jewellers and the trade</h1>
+        <h1>What our clients say</h1>
         <p className="testimonialsIntro">
-          Private buyers marking a moment, collectors adding to a set, and
-          jewellers sourcing stock.
+          We sell to private buyers, and to jewellers who need stock.
         </p>
 
         <blockquote className="mainQuote">
           <p>
-            &ldquo;I&apos;d been hunting for one particular steel sports watch
-            for months. EB found it in four days, sent the valuation before
-            I&apos;d even asked, and the price was well below what dealers were
-            quoting.&rdquo;
+            &ldquo;I wanted an anniversary ring without anyone at home finding
+            out. They called me at work, showed me two, and I bought the second
+            one.&rdquo;
           </p>
-          <cite>James, London</cite>
+          <cite>Priya, Birmingham</cite>
         </blockquote>
 
         <div className="smallQuotes">
           <blockquote>
             <p>
-              &ldquo;I wanted an anniversary ring without anyone at home finding
-              out. One private appointment, two beautiful options, and complete
-              discretion from start to finish.&rdquo;
+              &ldquo;I&apos;d been hunting for one particular steel sports watch
+              for months. EB found it in four days, and the price was well below
+              what dealers were quoting.&rdquo;
             </p>
-            <cite>Priya, Birmingham</cite>
+            <cite>James, London</cite>
           </blockquote>
           <blockquote>
             <p>
-              &ldquo;We source stock through EB for our own clients. Fair trade
-              pricing, honest descriptions, and they always flag any wear before
-              we commit.&rdquo;
+              &ldquo;We buy stock through EB for our own clients. If a watch has
+              a scratch or a swapped part, they tell us before we pay.&rdquo;
             </p>
             <cite>Independent jeweller, Manchester</cite>
           </blockquote>

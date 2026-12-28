@@ -8,7 +8,7 @@ export default function Wholesale() {
     <>
       <section className="tradeHero">
         <div className="tradeCopy tradeHeroCopy">
-          <h1>Trade prices, not retail</h1>
+          <h1>Buy at trade prices</h1>
           <p>
             Tell us the watch, chain or stone you want and we&apos;ll send you a
             price. There&apos;s no shop mark-up to add on.
