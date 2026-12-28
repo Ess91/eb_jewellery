@@ -7,7 +7,7 @@ import Hero from "../components/Hero/Hero";
 import MobileMenu from "../components/MobileMenu/MobileMenu";
 import Ticker from "../components/Ticker/Ticker";
 import useScrollEffects from "../hooks/useScrollEffects";
-import About from "../components/About/About";
+import TradeStory from "../components/TradeStory/TradeStory";
 import HowItWorks from "../components/HowItWorks/HowItWorks";
 import Catalogue from "../components/Catalogue/Catalogue";
 import Wholesale from "../components/Wholesale/Wholesale";
@@ -16,6 +16,8 @@ import Testimonials from "../components/Testimonials/Testimonials";
 import InstagramSection from "../components/InstagramSection/InstagramSection";
 import Booking from "../components/Booking/Booking";
 import FeaturedPieces from "../components/FeaturedPieces/FeaturedPieces";
+import ShopWindow from "../components/ShopWindow/ShopWindow";
+import ClientQuote from "../components/ClientQuote/ClientQuote";
 
 
 
@@ -58,7 +60,9 @@ export default function Home() {
       <Ticker />
       <Hero heroSectionRef={heroSection} heroVideoRef={heroVideo} />
       <FeaturedPieces />
-      <About aboutVideoRef={aboutVideo} />
+      <ShopWindow />
+      <TradeStory aboutVideoRef={aboutVideo} />
+      <ClientQuote />
       <HowItWorks />
       <Catalogue />
       <Wholesale wholesaleWrapRef={wholesaleWrap} wholesaleImgRef={wholesaleImg} />

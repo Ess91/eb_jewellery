@@ -1,0 +1,41 @@
+.ebJewelleryContainer {
+  .bookingStrip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 48px;
+    padding: clamp(48px, 5vw, 76px) clamp(20px, 4vw, 56px);
+    background: #d5d9dd;
+    color: #0d0d0e;
+    font-family: "Archivo", var(--body);
+
+    h2 {
+      margin-bottom: 12px;
+      font-family: "Archivo", var(--body);
+      font-size: clamp(26px, 3vw, 42px);
+      font-stretch: 125%;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      text-transform: none;
+      text-wrap: balance;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .btn:hover {
+      background: #2a2b2e;
+      color: var(--white);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .bookingStrip .btn {
+      flex: 1 1 100%;
+    }
+  }
+}
