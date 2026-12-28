@@ -18,6 +18,7 @@ import Booking from "../components/Booking/Booking";
 import FeaturedPieces from "../components/FeaturedPieces/FeaturedPieces";
 import ShopWindow from "../components/ShopWindow/ShopWindow";
 import ClientQuote from "../components/ClientQuote/ClientQuote";
+import BookingStrip from "../components/BookingStrip/BookingStrip";
 
 
 
@@ -63,6 +64,7 @@ export default function Home() {
       <ShopWindow />
       <TradeStory aboutVideoRef={aboutVideo} />
       <ClientQuote />
+      <BookingStrip />
       <HowItWorks />
       <Catalogue />
       <Wholesale wholesaleWrapRef={wholesaleWrap} wholesaleImgRef={wholesaleImg} />

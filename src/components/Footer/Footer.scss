@@ -1,73 +1,67 @@
 .ebJewelleryContainer {
-  footer {
-    background: var(--black);
-    color: var(--ash);
-    padding: 64px 0 30px;
-    border-top: 1px solid var(--line-on-black);
+  .siteFooter {
+    padding: 44px clamp(20px, 4vw, 56px) 32px;
+    border-top: 1px solid #3a3c3f;
+    background: #0d0d0e;
+    color: var(--white);
+    font-family: "Archivo", var(--body);
+    font-size: 16px;
+    line-height: 1.55;
 
-    a,
-    p {
-      display: block;
-      font-size: 13.5px;
-      margin-bottom: 10px;
-      color: var(--ash);
-    }
+    a {
+      color: inherit;
 
-    a:hover {
-      color: var(--white);
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+
+      &:focus-visible {
+        outline: 3px solid #7fb5a6;
+        outline-offset: 3px;
+      }
     }
   }
 
   .footerTop {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 50px;
-
-    h4 {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px 48px;
+    margin-bottom: 32px;
   }
 
   .footerLogo {
-    font-family: var(--display);
-    font-size: 22px;
-    color: var(--white);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
+    margin-bottom: 6px;
+    font-size: 19px;
+    font-stretch: 125%;
+    font-weight: 800;
+  }
 
-    .mark {
-      width: 10px;
-      height: 10px;
-      background: var(--white);
-      display: inline-block;
+  .footerIntro {
+    max-width: 300px;
+    color: #c3c6c9;
+  }
+
+  .footerLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px 28px;
+    font-weight: 500;
+
+    a {
+      padding: 10px 0;
+      text-decoration: none;
     }
   }
 
-  .footerBottom {
-    border-top: 1px solid var(--line-on-black);
-    padding-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    color: var(--ash);
-  }
-}
+  .footerCredit {
+    color: #b0b3b6;
+    font-size: 14px;
 
-@media (max-width: 760px) {
-  .ebJewelleryContainer .footerTop {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 36px;
+    a {
+      text-decoration: underline;
+    }
   }
 }
