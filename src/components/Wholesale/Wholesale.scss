@@ -1,75 +1,184 @@
 .ebJewelleryContainer {
-  .wholesaleGrid {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 70px;
-    align-items: center;
+  .tradeHero,
+  .buyerGets,
+  .tradeIn,
+  .buyingStock {
+    font-family: "Archivo", var(--body);
+    font-size: 17px;
+    line-height: 1.55;
 
-    .wholesaleImage {
-      border: 1px solid var(--line-on-white);
-      aspect-ratio: 4/5;
-      overflow: hidden;
-      position: relative;
-
-      img {
-        position: absolute;
-        top: -8%;
-        left: 0;
-        width: 100%;
-        height: 116%;
-        object-fit: cover;
-        filter: grayscale(1) contrast(1.05) brightness(0.95);
-        will-change: transform;
-      }
+    h1,
+    h2 {
+      font-family: "Archivo", var(--body);
+      font-stretch: 125%;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      text-transform: none;
+      text-wrap: balance;
     }
 
-    .wholesaleCopy {
-      p {
-        font-size: 15px;
-        line-height: 1.7;
-        color: var(--ash-dark);
-        margin-bottom: 18px;
-        max-width: 480px;
-      }
+    h1 {
+      font-size: clamp(34px, 4.4vw, 62px);
+      line-height: 1.04;
+    }
 
-      h2 {
-        font-family: var(--display);
-        font-weight: 400;
-        text-transform: uppercase;
-        font-size: clamp(28px, 3.6vw, 40px);
-        margin: 16px 0 20px;
-        line-height: 1.05;
-      }
+    h2 {
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1.1;
+    }
 
-      ul {
-        list-style: none;
-        margin-top: 26px;
+    // text links, not the buttons
+    a:not(.btn) {
+      padding: 12px 0;
+      color: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
 
-        li {
-          display: flex;
-          gap: 14px;
-          padding: 14px 0;
-          border-top: 1px solid var(--line-on-white);
-          font-size: 14px;
-          align-items: flex-start;
+    a:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
 
-          &::before {
-            content: "◆";
-            font-size: 9px;
-            color: #0b0b0c;
-            margin-top: 5px;
-          }
-        }
+    li {
+      padding: 14px 0;
+      border-top: 1px solid #55585c;
+      font-size: 16px;
+      font-weight: 600;
+      list-style: none;
+    }
+  }
+
+  // photo and text side by side
+  .tradeHero,
+  .tradeIn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    color: #0d0d0e;
+  }
+
+  .tradeHero {
+    background: #d5d9dd;
+
+    p {
+      font-size: 18px;
+    }
+
+    .btn:hover {
+      background: #2a2b2e;
+      color: var(--white);
+    }
+  }
+
+  .tradeIn {
+    background: var(--white);
+  }
+
+  .tradeCopy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: clamp(56px, 7vw, 104px) clamp(20px, 5vw, 80px);
+
+    p {
+      max-width: 520px;
+    }
+  }
+
+  .tradeHeroCopy {
+    padding-left: clamp(20px, 4vw, 56px);
+  }
+
+  .tradePhoto {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    background: #000;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1);
+      transition: filter 0.4s;
+    }
+
+    // original colour on hover, only on devices with a mouse
+    @media (hover: hover) {
+      img:hover {
+        filter: none;
       }
     }
   }
-}
 
-@media (max-width: 900px) {
-  .ebJewelleryContainer {
-    .wholesaleGrid {
+  .tradeHero .tradePhoto {
+    min-height: 640px;
+  }
+
+  .tradeIn .tradePhoto img {
+    object-position: 20% center;
+  }
+
+  .buyerGets,
+  .buyingStock {
+    padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 56px);
+    background: #0d0d0e;
+    color: var(--white);
+  }
+
+  .buyerGets ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(32px, 6vw, 96px);
+    margin-top: 36px;
+  }
+
+  .buyingStock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px clamp(32px, 6vw, 96px);
+
+    ul {
+      margin-top: 8px;
+    }
+  }
+
+  .buyingStockIntro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    p {
+      color: #d3d5d7;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .tradeHero,
+    .tradeIn,
+    .buyingStock,
+    .buyerGets ul {
       grid-template-columns: 1fr;
-      gap: 44px;
+    }
+
+    .tradeHero .tradePhoto {
+      min-height: 340px;
+    }
+
+    .tradeIn .tradePhoto {
+      min-height: 320px;
+    }
+
+    .tradeHeroCopy .btn {
+      align-self: stretch;
     }
   }
 }

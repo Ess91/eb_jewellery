@@ -9,6 +9,7 @@ export default function CataloguePage() {
         title="After something you can't see here?"
         text="Give us a reference or describe the piece, and we'll look for it."
         button="Request the full catalogue"
+        to="/book?want=catalogue"
       />
     </>
   );

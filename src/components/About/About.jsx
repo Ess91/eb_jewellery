@@ -1,49 +1,51 @@
+import { Link } from "react-router-dom";
 import "./About.scss";
-import imgGoldChains from "../../assets/images/gold-chains.jpg";
-import { imgRolexSubmarinerWatch, videoZenithWatch } from "../../data/content";
+import HowItWorks from "../HowItWorks/HowItWorks";
+import gmtMaster from "../../assets/images/gmt-master-black-blue.jpg";
+import airKing from "../../assets/images/air-king-dial.jpg";
 
-export default function About({ aboutVideoRef }) {
+export default function About() {
   return (
-    <section id="about">
-      <div className="aboutRow aboutRowLight">
-        <div className="aboutMedia reveal">
-          <img src={imgGoldChains} alt="Gold and chains, sourced direct from the trade" />
+    <>
+      <section className="aboutHero">
+        <div className="aboutPhoto">
+          <img
+            className="colourOnHover"
+            src={gmtMaster}
+            alt="Steel Rolex GMT-Master II with a black and blue bezel"
+          />
         </div>
-        <div className="aboutCopy reveal">
-          <span className="eyebrow">How it's finished</span>
-          <h2>
-            Every piece checked.
-            <br />
-            Every piece valued.
-          </h2>
+        <div className="aboutText">
+          <h1>We supplied jewellers first</h1>
           <p>
-            Before anything reaches you, it's inspected, cleaned and independently valued. You see the paperwork before you decide, so you know exactly what you're buying.
-          </p>
-          <a href="#booking" className="linkUnderline">Book a viewing</a>
-        </div>
-      </div>
-      <div className="aboutRow aboutRowDark">
-        <div className="aboutCopy reveal">
-          <span className="eyebrow">Our story</span>
-          <h2>
-            Started in the trade.
-            <br />
-            Built for the buyer.
-          </h2>
-          <p>
-            We started in the trade, sourcing and selling watches, gold and diamonds to jewellers and collectors. Now we bring that same access to you, without the retail markup.  
+            For more than two decades, other shops have come to us to find
+            pieces for their customers. Private buyers can now use the same
+            network.
           </p>
           <p>
-            Our founder has over 20 years of experience in the industry, and our team is made up of experts who are passionate about what they do.
+            It means we know what a watch or chain should cost, and when to walk
+            away from one.
           </p>
-          <a href="#catalogue" className="linkUnderline">Request the catalogue</a>
+          <Link to="/book">Book a viewing</Link>
         </div>
-        <div className="aboutMedia reveal">
-          <video ref={aboutVideoRef} autoPlay muted loop playsInline poster={imgRolexSubmarinerWatch}>
-            <source src={videoZenithWatch} type="video/webm" />
-          </video>
+      </section>
+
+      <HowItWorks />
+
+      <section className="aboutChecked">
+        <div className="aboutText aboutCheckedText">
+          <h2>Checked before you see it</h2>
+          <p>
+            We go over the condition closely and point out any wear. The
+            valuation comes from someone outside the business, and you can read
+            it before you say yes.
+          </p>
+          <Link to="/clients">What clients say</Link>
         </div>
-      </div>
-    </section>
+        <div className="aboutPhoto">
+          <img src={airKing} alt="Close-up of a silver watch dial" loading="lazy" />
+        </div>
+      </section>
+    </>
   );
 }

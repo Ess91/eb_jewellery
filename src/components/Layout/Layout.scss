@@ -1,4 +1,8 @@
 .ebJewelleryContainer {
+  // keeps short pages black all the way down on tall screens
+  min-height: 100vh;
+  background: #0d0d0e;
+
   // the header is fixed, so every page except Home starts below it
   .innerPage {
     padding-top: 75px;
